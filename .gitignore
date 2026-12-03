@@ -1,68 +1,136 @@
-# Prerequisites
+# ==========================================
+# 1. C / C++ Compiled, Object & Executables
+# ==========================================
 *.d
-
-# Compiled Object files
 *.slo
 *.lo
 *.o
 *.obj
-
-# Precompiled Headers
 *.gch
 *.pch
-
-# Linker files
 *.ilk
-
-# Debugger Files
 *.pdb
-
-# Compiled Dynamic libraries
+*.idb
+*.exp
 *.so
 *.dylib
 *.dll
 *.so.*
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
 *.lai
 *.la
 *.a
 *.lib
-
-# Executables
 *.exe
 *.out
 *.app
 
-# Build directories
+# ==========================================
+# 2. CMake & General Build Directories
+# ==========================================
 [Bb]uild/
 [Bb]uild-*/
 cmake-build-*/
-
-# CMake generated files
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
 Makefile
 install_manifest.txt
 compile_commands.json
+Testing/
+.cache/
+vcpkg_installed/
 
-# Temporary files
+# ==========================================
+# 3. IDEs (CLion, VS Code, Visual Studio, Xcode, Code::Blocks)
+# ==========================================
+# JetBrains / CLion
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Visual Studio
+.vs/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+ARM/
+ARM64/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.opendb
+ipch/
+*.tlog
+*.lastbuildstate
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+
+# Xcode (macOS)
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+
+# Code::Blocks & Dev-C++
+*.cbp
+*.depend
+*.layout
+bin/
+obj/
+*.dev
+Makefile.win
+
+# ==========================================
+# 4. Windows OS Files
+# ==========================================
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.stackdump
+*.lnk
+
+# ==========================================
+# 5. macOS Files
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+
+# ==========================================
+# 6. Linux OS & Terminal Editors (Vim/Nano)
+# ==========================================
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+core
+core.*
+*.swp
+*.swo
+*.swn
+\#*\#
+.\#*
+
+# ==========================================
+# 7. Logs & Temporary Files
+# ==========================================
 *.tmp
 *.log
 *.bak
-*.swp
-
-# vcpkg
-vcpkg_installed/
-
-# debug information files
-*.dwo
-
-# test output & cache
-Testing/
-.cache/
