@@ -8,7 +8,7 @@ bool NumericalBoard::is_valid_number(const int num) const {
     if (num < 1 || num > 9) {
         return false;
     }
-    if (used_numbers.contains(num)) {
+    if (used_numbers.count(num) > 0) {
         return false;
     }
     const int expected_parity = (n_moves % 2 == 0) ? 1 : 0;
@@ -58,7 +58,7 @@ std::vector<bgf::Move<int>> NumericalBoard::get_valid_moves(const int player_id)
     std::vector<int> available_nums;
     const int start = (player_id == 1) ? 1 : 2;
     for (int num = start; num <= 9; num += 2) {
-        if (!used_numbers.contains(num)) {
+        if (used_numbers.count(num) == 0) {
             available_nums.push_back(num);
         }
     }
