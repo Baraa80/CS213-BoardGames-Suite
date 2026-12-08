@@ -1,39 +1,22 @@
-====================================================================
-Course: CS213 - Object Oriented Programming (2026-2027, Semester 1)
-Assignment: Assignment 3 - Board Game Suite (Part 1)
-Section: S9 / S10
-TA Name: Andrew
-GitHub Repository: https://github.com/Baraa80/CS213-BoardGames-Suite
-====================================================================
 
-TEAM MEMBERS (Ordered by Student ID):
---------------------------------------------------------------------
-1. Name:  Albaraa Mohamed Abdelsalam
-   ID:    20250086
-   Email: 20250086@stud.fci-cu.edu.eg
-   Role:  Team Leader
-   Individual Games (Part 2): #1 SUS, #2 Four-in-a-row
+SECTION:       S9 / S10
 
-2. Name:  Belal Ahmed Abo Elela
-   ID:    20250120
-   Email: 20250120@stud.fci-cu.edu.eg
-   Role:  Member
-   Individual Games (Part 2): #3 5x5 Tic-Tac-Toe, #4 Word Tic-Tac-Toe
+ZIP_FILE:      A3_S9_Part1_Andrew_20250086_20251350_20250120_20250354.zip
 
-3. Name:  Abdelrhman Ayman Abdelnaby
-   ID:    20250354
-   Email: 20250354@stud.fci-cu.edu.eg
-   Role:  Member
-   Individual Games (Part 2): #5 Misere Tic-Tac-Toe, #6 Diamond Tic-Tac-Toe
+ID1:           20250086
+NAME1:         Albaraa Mohamed Abdelsalam
+Work:          Wrote and committed the code for Game #9 (Numerical Tic-TacToe)
 
-4. Name:  Mohamed Mokhtar Mohamed
-   ID:    20251350
-   Email: 20251350@stud.fci-cu.edu.eg
-   Role:  Member
-   Individual Games (Part 2): #7 4x4 Tic-Tac-Toe, #8 Pyramid Tic-Tac-Toe
+ID2:           20250120
+NAME2:         Belal Ahmed Abo Elela
+Work:          Wrote and committed the code for Game #11 (Infinity Tic-TacToe)
 
---------------------------------------------------------------------
-GROUP GAMES INCLUDED IN PART 1 (Task 2):
-- Game #9:  Numerical Tic-Tac-Toe
-- Game #11: Infinity Tic-Tac-Toe
-====================================================================
+ID3:           20250354
+NAME3:         Abdelrhman Ayman Abdelnaby
+Work:          Worked on the BoardGame framework and drew the UML class diagram required by the doctor
+
+ID4:           20251350
+NAME4:         Mohamed Mokhtar Mohamed
+Work:          Wrote the report, including the explanation of the framework
+
+GITHUB:        https://github.com/Baraa80/CS213-BoardGames-Suite.git
