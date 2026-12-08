@@ -3,18 +3,17 @@
 #include <iostream>
 #include <limits>
 
-// ==================== InfinityBoard ====================
 
 InfinityBoard::InfinityBoard() : bgf::Board<char>(3, 3, BLANK) {}
 
 bool InfinityBoard::has_line(char s) const {
     for (int i = 0; i < 3; ++i) {
-        if ((board[i][0] == s && board[i][1] == s && board[i][2] == s) ||   // row i
-            (board[0][i] == s && board[1][i] == s && board[2][i] == s))     // column i
+        if ((board[i][0] == s && board[i][1] == s && board[i][2] == s) ||   
+            (board[0][i] == s && board[1][i] == s && board[2][i] == s))     
             return true;
     }
-    return (board[0][0] == s && board[1][1] == s && board[2][2] == s) ||    // main diagonal
-           (board[0][2] == s && board[1][1] == s && board[2][0] == s);      // anti diagonal
+    return (board[0][0] == s && board[1][1] == s && board[2][2] == s) ||    
+           (board[0][2] == s && board[1][1] == s && board[2][0] == s);      
 }
 
 bool InfinityBoard::update_board(const bgf::Move<char>& move) {
@@ -28,8 +27,7 @@ bool InfinityBoard::update_board(const bgf::Move<char>& move) {
     history.push_back({ x, y });
     ++n_moves;
 
-    // From the 7th move on, the oldest mark vanishes after the turn...
-    // ...unless this move just completed a line: the winner wins BEFORE anything vanishes.
+
     if (history.size() > MAX_MARKS && !has_line(sym)) {
         auto [ox, oy] = history.front();
         history.pop_front();
@@ -43,7 +41,7 @@ bool InfinityBoard::is_win(const bgf::Player<char>& player) const {
 }
 
 bool InfinityBoard::is_draw(const bgf::Player<char>&) const {
-    return false;   // marks keep vanishing, so the board never fills: no draw
+    return false;   
 }
 
 std::unique_ptr<bgf::Board<char>> InfinityBoard::clone() const {
@@ -59,8 +57,8 @@ std::vector<bgf::Move<char>> InfinityBoard::get_valid_moves(char symbol) const {
 }
 
 std::vector<std::vector<char>> InfinityBoard::get_display_matrix() const {
-    auto m = board;                                   // copy: real board untouched
-    if (history.size() == MAX_MARKS) {                // next move will make the oldest vanish
+    auto m = board;                                   
+    if (history.size() == MAX_MARKS) {               
         auto [ox, oy] = history.front();
         m[ox][oy] = static_cast<char>(std::tolower(static_cast<unsigned char>(m[ox][oy])));
     }
@@ -79,7 +77,6 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> InfinityConsoleUI::setup_playe
         if (type == bgf::PlayerType::RANDOM)
             return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
         if (type == bgf::PlayerType::AI) {
-            // Smart AI is the individual bonus (Task 6) - not part of this game yet.
             display_message("Smart AI not available for this game yet, using Random Computer.");
             return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
         }
