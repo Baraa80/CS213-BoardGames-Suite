@@ -65,7 +65,6 @@ std::vector<std::vector<char>> InfinityBoard::get_display_matrix() const {
     return m;
 }
 
-// ==================== InfinityConsoleUI ====================
 
 InfinityConsoleUI::InfinityConsoleUI() : bgf::ConsoleUI<char>(3) {}
 
