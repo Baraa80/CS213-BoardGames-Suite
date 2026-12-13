@@ -10,4 +10,5 @@ add_executable(CS213_BoardGames_Suite
         SUS_Game.cpp
         Infinity_Game.cpp
         Memory_Game.cpp
-        Misere_Game.cpp)
+        Misere_Game.cpp 
+        Diamond_Game.cpp)

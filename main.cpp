@@ -6,7 +6,7 @@
 #include <limits>
 #include "Memory_Game.h"
 #include "Misere_Game.h"
-
+#include "Diamond_Game.h"
 
 
 void play_sus() {
@@ -54,6 +54,15 @@ void play_misere() {
     game.run();
 }
 
+void play_diamond() {
+    auto ui = std::make_shared<DiamondConsoleUI>();
+    auto board = std::make_shared<DiamondBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -64,6 +73,7 @@ int main() {
                   << "3. Infinity Tic-Tac-Toe (3x3)\n"
                   << "4. Memory Tic-Tac-Toe (3x3)\n"
                   << "5. Misere Tic Tac Toe (3x3)\n"
+                  << "6. Diamond Tic-Tac-Toe (5x5)\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -92,6 +102,9 @@ int main() {
                 break;
             case 5:
                 play_misere();
+                break;
+            case 6:
+                play_diamond();
                 break;
             default:
                 std::cout << "Invalid choice. Try again.\n";
