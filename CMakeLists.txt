@@ -12,4 +12,5 @@ add_executable(CS213_BoardGames_Suite main.cpp
         SUS_Game.cpp
         SUS_Game.h
         SUS_Game.h
-        Infinity_Game.cpp)
+        Infinity_Game.cpp
+        Memory_Game.cpp)
