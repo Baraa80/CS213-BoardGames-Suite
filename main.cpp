@@ -5,6 +5,7 @@
 #include <iostream>
 #include <limits>
 #include "Memory_Game.h"
+#include "Misere_Game.h"
 
 
 
@@ -44,6 +45,15 @@ void play_memory() {
     game.run();
 }
 
+void play_misere() {
+    auto ui = std::make_shared<MisereConsoleUI>();
+    auto board = std::make_shared<MisereBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -52,7 +62,8 @@ int main() {
                   << "1. SUS Game (3x3)\n"
                   << "2. Numerical Tic-Tac-Toe (3x3)\n"
                   << "3. Infinity Tic-Tac-Toe (3x3)\n"
-                  <<"4. Memory Tic-Tac-Toe (3x3)\n"
+                  << "4. Memory Tic-Tac-Toe (3x3)\n"
+                  << "5. Misere Tic Tac Toe (3x3)\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -78,6 +89,9 @@ int main() {
                 break;
             case 4:
                 play_memory();
+                break;
+            case 5:
+                play_misere();
                 break;
             default:
                 std::cout << "Invalid choice. Try again.\n";
