@@ -9,6 +9,9 @@
 #include "Diamond_Game.h"
 #include "FourByFour_Game.h"
 #include "Pyramid_Game.h"
+#include "TTT5_Game.h"
+#include "Word_Game.h"
+#include "FourInRow_Game.h"
 
 
 void play_sus() {
@@ -83,6 +86,34 @@ void play_pyramid() {
     game.run();
 }
 
+void play_ttt5() {
+    const auto ui = std::make_shared<TTT5ConsoleUI>();
+    const auto board = std::make_shared<TTT5Board>();
+    const auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+
+void play_word() {
+    const auto ui = std::make_shared<WordConsoleUI>();
+    const auto board = std::make_shared<WordBoard>();
+    const auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+
+void play_fourinrow() {
+    const auto ui = std::make_shared<FourConsoleUI>();
+    const auto board = std::make_shared<FourBoard>();
+    const auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -96,6 +127,9 @@ int main() {
                   << "6. Diamond Tic-Tac-Toe (5x5)\n"
                   << "7. 4x4 Tic-Tac-Toe\n"
                   << "8. Pyramid Tic-Tac-Toe\n"
+                  << "9. 5x5 Tic-Tac-Toe\n"
+                  << "10. Word Tic-Tac-Toe\n"
+                  << "11. Four-in-a-row\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -133,6 +167,15 @@ int main() {
                 break;
             case 8:
                 play_pyramid();
+                break;
+            case 9:
+                play_ttt5();
+                break;
+            case 10:
+                play_word();
+                break;
+            case 11:
+                play_fourinrow();
                 break;
             default:
                 std::cout << "Invalid choice. Try again.\n";
