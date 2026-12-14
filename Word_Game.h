@@ -1,8 +1,4 @@
 #pragma once
-// Game 4: Word Tic-Tac-Toe
-// Players place any LETTER in an empty cell. The first player who makes a
-// valid 3-letter word (from dic.txt) in a row, column or diagonal wins.
-
 #include "BoardGame_Framework.h"
 #include <array>
 #include <memory>
@@ -16,15 +12,15 @@ class WordBoard : public bgf::Board<char> {
 private:
     static constexpr char BLANK = ' ';
 
-    std::unordered_set<std::string> dictionary;   // all valid words, loaded from dic.txt
+    std::unordered_set<std::string> dictionary;   
 
     void load_dictionary(const std::string& filename);
-    bool is_word(const std::string& s) const;     // is s (or s reversed) in the dictionary?
+    bool is_word(const std::string& s) const;     
 
 public:
     WordBoard(const std::string& dictionary_file = "dic.txt");
 
-    bool has_word() const;                        // is there any valid word on the board?
+    bool has_word() const;                       
 
     bool update_board(const bgf::Move<char>& move) override;
     bool undo_move(const bgf::Move<char>& move) override;
@@ -35,12 +31,11 @@ public:
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 };
 
-// Smart AI: Minimax with Alpha-Beta pruning, looks 3 moves ahead.
 class WordMinimaxPlayer : public bgf::Player<char> {
 private:
-    static constexpr int MAX_DEPTH = 3;         // my move, his move, my move
+    static constexpr int MAX_DEPTH = 3;         
 
-    std::mt19937 rng{ std::random_device{}() }; // to pick randomly between equally good moves
+    std::mt19937 rng{ std::random_device{}() }; 
 
     int minimax(WordBoard& board, int depth, int alpha, int beta, bool maximizing) const;
 
