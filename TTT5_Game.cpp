@@ -3,7 +3,7 @@
 #include <iostream>
 #include <limits>
 
-// ==================== TTT5Board ====================
+
 
 TTT5Board::TTT5Board() : bgf::Board<char>(5, 5, BLANK) {}
 
@@ -11,7 +11,6 @@ bool TTT5Board::update_board(const bgf::Move<char>& move) {
     int x = move.get_x();
     int y = move.get_y();
 
-    // reject moves outside the board, on a taken cell, or after the game is over
     if (n_moves >= TOTAL_MOVES || !in_bounds(x, y) || board[x][y] != BLANK) return false;
 
     board[x][y] = move.get_symbol();
@@ -19,7 +18,6 @@ bool TTT5Board::update_board(const bgf::Move<char>& move) {
     return true;
 }
 
-// Takes a move back (used by the AI while it searches)
 bool TTT5Board::undo_move(const bgf::Move<char>& move) {
     int x = move.get_x();
     int y = move.get_y();
@@ -30,10 +28,7 @@ bool TTT5Board::undo_move(const bgf::Move<char>& move) {
     return true;
 }
 
-// Counts the groups of 3 cells in a line (row, column, diagonal) that contain
-// exactly 'need' cells of symbol s, with the remaining cells empty.
 int TTT5Board::count_windows(char s, int need) const {
-    // 4 directions: right, down, down-right, down-left
     const int dr[4] = { 0, 1, 1, 1 };
     const int dc[4] = { 1, 0, 1, -1 };
 
@@ -43,7 +38,7 @@ int TTT5Board::count_windows(char s, int need) const {
             for (int d = 0; d < 4; ++d) {
                 int mine = 0, blanks = 0;
                 bool inside = true;
-                for (int k = 0; k < 3; ++k) {           // the 3 cells starting at (i,j)
+                for (int k = 0; k < 3; ++k) {          
                     int r = i + dr[d] * k;
                     int c = j + dc[d] * k;
                     if (!in_bounds(r, c)) { inside = false; break; }
@@ -57,19 +52,14 @@ int TTT5Board::count_windows(char s, int need) const {
     return total;
 }
 
-// Real score: a line of 4 counts as 2 sequences, a line of 5 counts as 3.
 int TTT5Board::get_score(char s) const {
     return count_windows(s, 3);
 }
 
-// Heuristic for the AI: groups with two of my marks and one empty cell are worth 3,
-// groups with only one of my marks are worth 1.
 int TTT5Board::get_potential(char s) const {
     return 3 * count_windows(s, 2) + count_windows(s, 1);
 }
 
-// The game only has a result after the last move (24th).
-// The engine asks is_win / is_lose / is_draw for the player who just moved.
 bool TTT5Board::is_win(const bgf::Player<char>& player) const {
     if (n_moves < TOTAL_MOVES) return false;
     char me = player.get_symbol();
@@ -92,7 +82,6 @@ std::unique_ptr<bgf::Board<char>> TTT5Board::clone() const {
     return std::make_unique<TTT5Board>(*this);
 }
 
-// Every empty cell is a valid move (used by RandomPlayer)
 std::vector<bgf::Move<char>> TTT5Board::get_valid_moves(char symbol) const {
     std::vector<bgf::Move<char>> moves;
     for (int i = 0; i < rows; ++i)
@@ -101,7 +90,6 @@ std::vector<bgf::Move<char>> TTT5Board::get_valid_moves(char symbol) const {
     return moves;
 }
 
-// ==================== TTT5MinimaxPlayer ====================
 
 TTT5MinimaxPlayer::TTT5MinimaxPlayer(std::string name, char symbol)
     : bgf::Player<char>(std::move(name), symbol, bgf::PlayerType::AI) {}
@@ -110,8 +98,6 @@ char TTT5MinimaxPlayer::opponent_symbol() const {
     return (symbol == 'X') ? 'O' : 'X';
 }
 
-// How good is this board for me? Higher = better for me.
-// Finished sequences are worth much more than "almost" sequences.
 int TTT5MinimaxPlayer::evaluate(const TTT5Board& board) const {
     char me = symbol;
     char opp = opponent_symbol();
@@ -119,13 +105,8 @@ int TTT5MinimaxPlayer::evaluate(const TTT5Board& board) const {
          + (board.get_potential(me) - board.get_potential(opp));
 }
 
-// Minimax with alpha-beta pruning.
-//   maximizing = true  -> it is MY turn (I want the highest value)
-//   maximizing = false -> it is the OPPONENT's turn (he wants the lowest value)
-//   depth = how many moves we are still allowed to look ahead
-// Alpha-beta just skips branches that cannot change the final decision.
+
 int TTT5MinimaxPlayer::minimax(TTT5Board& board, int depth, int alpha, int beta, bool maximizing) const {
-    // stop when the game is over or we looked far enough
     if (depth == 0 || board.get_n_moves() >= TTT5Board::TOTAL_MOVES)
         return evaluate(board);
 
@@ -135,11 +116,11 @@ int TTT5MinimaxPlayer::minimax(TTT5Board& board, int depth, int alpha, int beta,
     if (maximizing) {
         int best = -1000000;
         for (const auto& move : moves) {
-            board.update_board(move);                                   // try the move
+            board.update_board(move);                                   
             best = std::max(best, minimax(board, depth - 1, alpha, beta, false));
-            board.undo_move(move);                                      // take it back
+            board.undo_move(move);                                     
             alpha = std::max(alpha, best);
-            if (beta <= alpha) break;                                   // prune
+            if (beta <= alpha) break;                                  
         }
         return best;
     }
@@ -157,7 +138,6 @@ int TTT5MinimaxPlayer::minimax(TTT5Board& board, int depth, int alpha, int beta,
 }
 
 std::optional<bgf::Move<char>> TTT5MinimaxPlayer::choose_move() {
-    // get the real board (as a TTT5Board) and work on a private COPY of it
     const TTT5Board* real = dynamic_cast<const TTT5Board*>(get_board_ptr());
     if (!real) return std::nullopt;
     TTT5Board sim(*real);
@@ -166,8 +146,7 @@ std::optional<bgf::Move<char>> TTT5MinimaxPlayer::choose_move() {
     if (candidates.empty()) return std::nullopt;
 
     int best_score = -1000000;
-    std::vector<bgf::Move<char>> best_moves;       // all moves that share the best score
-
+    std::vector<bgf::Move<char>> best_moves;       
     for (const auto& move : candidates) {
         sim.update_board(move);
         int score = minimax(sim, MAX_DEPTH - 1, -1000000, 1000000, false);
@@ -183,12 +162,10 @@ std::optional<bgf::Move<char>> TTT5MinimaxPlayer::choose_move() {
         }
     }
 
-    // pick randomly between equally good moves so the AI is not predictable
     std::uniform_int_distribution<int> pick(0, static_cast<int>(best_moves.size()) - 1);
     return best_moves[pick(rng)];
 }
 
-// ==================== TTT5ConsoleUI ====================
 
 TTT5ConsoleUI::TTT5ConsoleUI() : bgf::ConsoleUI<char>(3) {}
 
