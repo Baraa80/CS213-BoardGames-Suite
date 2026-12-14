@@ -1,9 +1,4 @@
 #pragma once
-// Game 2: Four-in-a-row (Connect 4)
-// 6 rows x 7 columns. Players choose a COLUMN and the mark falls to the lowest
-// empty cell of that column. The first to get 4 in a row (horizontal, vertical
-// or diagonal) wins.
-
 #include "BoardGame_Framework.h"
 #include <array>
 #include <memory>
@@ -15,15 +10,12 @@ class FourBoard : public bgf::Board<char> {
 private:
     static constexpr char BLANK = ' ';
 
-    int lowest_empty_row(int col) const;        // row where a mark would land (-1 if column is full)
+    int lowest_empty_row(int col) const;       
 
 public:
-    FourBoard();                                // 6 rows, 7 columns
+    FourBoard();                                
 
-    bool has_four(char s) const;                // does symbol s have 4 in a row?
-
-    // NOTE: only the COLUMN (move.get_y()) matters. The board finds the row itself
-    // because the mark falls down.
+    bool has_four(char s) const;               
     bool update_board(const bgf::Move<char>& move) override;
     bool undo_move(const bgf::Move<char>& move) override;
     bool is_win(const bgf::Player<char>& player) const override;
