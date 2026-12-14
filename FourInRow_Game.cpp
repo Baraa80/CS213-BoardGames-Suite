@@ -2,29 +2,26 @@
 #include <iostream>
 #include <limits>
 
-// ==================== FourBoard ====================
 
 FourBoard::FourBoard() : bgf::Board<char>(6, 7, BLANK) {}
 
-// Looks from the bottom up for the first empty cell in the column
 int FourBoard::lowest_empty_row(int col) const {
     if (col < 0 || col >= columns) return -1;
     for (int r = rows - 1; r >= 0; --r)
         if (board[r][col] == BLANK) return r;
-    return -1;                                  // column is full
+    return -1;
 }
 
 bool FourBoard::update_board(const bgf::Move<char>& move) {
     int col = move.get_y();
-    int row = lowest_empty_row(col);            // the mark falls to this row
-    if (row == -1) return false;                // bad column or column is full
+    int row = lowest_empty_row(col);           
+    if (row == -1) return false;               
 
     board[row][col] = move.get_symbol();
     ++n_moves;
     return true;
 }
 
-// Removes the TOP mark of the column (the last one that fell there)
 bool FourBoard::undo_move(const bgf::Move<char>& move) {
     int col = move.get_y();
     if (col < 0 || col >= columns) return false;
@@ -36,10 +33,9 @@ bool FourBoard::undo_move(const bgf::Move<char>& move) {
             return true;
         }
     }
-    return false;                               // column was empty
+    return false;                          
 }
 
-// Checks every cell and 4 directions: right, down, down-right, down-left
 bool FourBoard::has_four(char s) const {
     const int dr[4] = { 0, 1, 1, 1 };
     const int dc[4] = { 1, 0, 1, -1 };
@@ -48,7 +44,7 @@ bool FourBoard::has_four(char s) const {
         for (int j = 0; j < columns; ++j) {
             for (int d = 0; d < 4; ++d) {
                 bool all_same = true;
-                for (int k = 0; k < 4; ++k) {           // the 4 cells starting at (i,j)
+                for (int k = 0; k < 4; ++k) {          
                     int r = i + dr[d] * k;
                     int c = j + dc[d] * k;
                     if (!in_bounds(r, c) || board[r][c] != s) {
@@ -75,7 +71,6 @@ std::unique_ptr<bgf::Board<char>> FourBoard::clone() const {
     return std::make_unique<FourBoard>(*this);
 }
 
-// One valid move per column that is not full (x = the row where the mark will land)
 std::vector<bgf::Move<char>> FourBoard::get_valid_moves(char symbol) const {
     std::vector<bgf::Move<char>> moves;
     for (int col = 0; col < columns; ++col) {
@@ -85,7 +80,6 @@ std::vector<bgf::Move<char>> FourBoard::get_valid_moves(char symbol) const {
     return moves;
 }
 
-// ==================== FourConsoleUI ====================
 
 FourConsoleUI::FourConsoleUI() : bgf::ConsoleUI<char>(3) {}
 
@@ -103,11 +97,9 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> FourConsoleUI::setup_players()
         return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
     };
 
-    // X plays first
     return { create_player("Player X", 'X'), create_player("Player O", 'O') };
 }
 
-// The human only chooses a COLUMN. The row is not needed because the mark falls.
 std::optional<bgf::Move<char>> FourConsoleUI::get_human_move(const bgf::Player<char>& player) {
     int col;
     std::cout << "\n" << player.get_name() << " (" << player.get_symbol()
@@ -118,5 +110,5 @@ std::optional<bgf::Move<char>> FourConsoleUI::get_human_move(const bgf::Player<c
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         std::cout << "Invalid input. Please enter a column between 0 and 6: ";
     }
-    return bgf::Move<char>(0, col, player.get_symbol());   // row 0 is ignored by the board
+    return bgf::Move<char>(0, col, player.get_symbol());   
 }
