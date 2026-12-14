@@ -10,10 +10,10 @@
 class SUSBoard : public bgf::Board<char> {
 private:
     static constexpr char BLANK = ' ';
-    int score_S = 0; // نقاط اللاعب صاحب حرف S
-    int score_U = 0; // نقاط اللاعب صاحب حرف U
+    int score_S = 0; 
+    int score_U = 0; 
 
-    // دالة مساعدة تحسب عدد الـ SUS الجديدة التي تكونت بسبب آخر حركة في (x, y)
+   
     [[nodiscard]] int count_new_sus(int x, int y) const;
 
 public:
