@@ -3,7 +3,7 @@
 #include <iostream>
 #include <limits>
 
-// ==================== SUSBoard ====================
+
 
 SUSBoard::SUSBoard()
     : bgf::Board<char>(3, 3, BLANK), score_S(0), score_U(0) {
@@ -13,24 +13,24 @@ int SUSBoard::count_new_sus(const int x, const int y) const {
     int count = 0;
     char placed = board[x][y];
 
-    // الحالة 1: اللاعب وضع 'U' -> نفحص هل أصبحت منتصف S-U-S (أفقياً، رأسياً، أو قطرياً)
+   
     if (placed == 'U') {
-        if (y == 1 && board[x][0] == 'S' && board[x][2] == 'S') count++; // صف
-        if (x == 1 && board[0][y] == 'S' && board[2][y] == 'S') count++; // عمود
-        if (x == 1 && y == 1) { // المركز: نفحص القطرين
+        if (y == 1 && board[x][0] == 'S' && board[x][2] == 'S') count++; 
+        if (x == 1 && board[0][y] == 'S' && board[2][y] == 'S') count++; 
+        if (x == 1 && y == 1) { 
             if (board[0][0] == 'S' && board[2][2] == 'S') count++;
             if (board[0][2] == 'S' && board[2][0] == 'S') count++;
         }
     }
-    // الحالة 2: اللاعب وضع 'S' -> نفحص هل أصبحت طرفاً لـ S-U-S في أي اتجاه
+   
     else if (placed == 'S') {
-        // أفقياً (يمين أو يسار)
+        
         if (y == 0 && board[x][1] == 'U' && board[x][2] == 'S') count++;
         if (y == 2 && board[x][1] == 'U' && board[x][0] == 'S') count++;
-        // رأسياً (أعلى أو أسفل)
+        
         if (x == 0 && board[1][y] == 'U' && board[2][y] == 'S') count++;
         if (x == 2 && board[1][y] == 'U' && board[0][y] == 'S') count++;
-        // قطرياً (الزوايا الأربع)
+        
         if (x == 0 && y == 0 && board[1][1] == 'U' && board[2][2] == 'S') count++;
         if (x == 2 && y == 2 && board[1][1] == 'U' && board[0][0] == 'S') count++;
         if (x == 0 && y == 2 && board[1][1] == 'U' && board[2][0] == 'S') count++;
@@ -52,7 +52,7 @@ bool SUSBoard::update_board(const bgf::Move<char>& move) {
     board[x][y] = sym;
     ++n_moves;
 
-    // حساب النقاط المكتسبة من هذه الحركة وإضافتها لصاحب الرمز
+    
     const int pts = count_new_sus(x, y);
     if (sym == 'S') score_S += pts;
     else score_U += pts;
@@ -69,7 +69,7 @@ bool SUSBoard::undo_move(const bgf::Move<char>& move) {
         return false;
     }
 
-    // خصم النقاط التي كانت قد أُضيفت بسبب هذه الحركة قبل مسحها
+    
     const int pts = count_new_sus(x, y);
     if (sym == 'S') score_S -= pts;
     else score_U -= pts;
