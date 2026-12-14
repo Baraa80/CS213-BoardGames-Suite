@@ -13,4 +13,7 @@ add_executable(CS213_BoardGames_Suite
         Misere_Game.cpp 
         Diamond_Game.cpp
         FourByFour_Game.cpp
-        Pyramid_Game.cpp)
+        Pyramid_Game.cpp
+        FourInRow_Game.cpp
+        TTT5_Game.cpp
+        Word_Game.cpp)
