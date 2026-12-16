@@ -1,22 +1,37 @@
+SECTION:       s9,s10
 
-SECTION:       S9 / S10
-
-ZIP_FILE:      A3_S9_Part1_Andrew_20250086_20251350_20250120_20250354.zip
+ZIP_FILE:      A3_S9,10_Part2_Eng.Andrew_20250086_20251350_20250120_20250354.zip
 
 ID1:           20250086
 NAME1:         Albaraa Mohamed Abdelsalam
-Work:          Wrote and committed the code for Game #9 (Numerical Tic-TacToe)
+Work:          Wrote and committed the code for Game #1 (SUS), Game #2 
+                              (Four-in-a-row) and Smart AI in individual games and the group Game #9 (Numerical                 
+                               Tic-Tac-Toe). Added his own games to the unified main.cpp menu .
 
 ID2:           20250120
 NAME2:         Belal Ahmed Abo Elela
-Work:          Wrote and committed the code for Game #11 (Infinity Tic-TacToe)
+Work:          Wrote and committed the code for Game #3 (5x5 Tic-Tac-Toe)
+              ,Game #4 (Word Tic-Tac-Toe) and Smart AI in individual games and the group Game                 
+               #11(Infinity Tic-Tac-Toe). Added his own games to the unified main.cpp menu.
+               
 
 ID3:           20250354
 NAME3:         Abdelrhman Ayman Abdelnaby
-Work:          Worked on the BoardGame framework and drew the UML class diagram required by the doctor
+Work:          Wrote the code for Game #5 (Misère Tic-Tac-Toe) and Game 
+               #6 (Diamond Tic-Tac-Toe) and Smart AI in individual games and the group Game #13  
+              (Memory Tic-Tac-Toe), drew the UML class diagram required by the doctor.
+               Added his own games to the unified main.cpp menu.
+
+
 
 ID4:           20251350
 NAME4:         Mohamed Mokhtar Mohamed
-Work:          Wrote the report, including the explanation of the framework
+Work:          Wrote the report, including the explanation of the framework, 
+               and wrote the code for Game #7 (4x4 Tic-Tac-Toe) and Game 
+               #8 (Pyramid Tic-Tac-Toe) and Smart AI in individual games. Added his own games to 
+               the unified main.cpp menu
 
 GITHUB:        https://github.com/Baraa80/CS213-BoardGames-Suite.git
+
+Video:         https://drive.google.com/file/d/1nsCGBi8pT0afwwt_yve04xzCAiDeAm8q/view?usp=drive_link             
+               
