@@ -5,8 +5,8 @@ ZIP_FILE:      A3_S9,10_Part2_Eng.Andrew_20250086_20251350_20250120_20250354.zip
 ID1:           20250086
 NAME1:         Albaraa Mohamed Abdelsalam
 Work:          Wrote and committed the code for Game #1 (SUS), Game #2 
-                              (Four-in-a-row) and Smart AI in individual games and the group Game #9 (Numerical                 
-                               Tic-Tac-Toe). Added his own games to the unified main.cpp menu .
+               (Four-in-a-row) and Smart AI in individual games and the group Game #9 (Numerical                 
+               Tic-Tac-Toe). Added his own games to the unified main.cpp menu .
 
 ID2:           20250120
 NAME2:         Belal Ahmed Abo Elela
@@ -19,7 +19,7 @@ ID3:           20250354
 NAME3:         Abdelrhman Ayman Abdelnaby
 Work:          Wrote the code for Game #5 (Misère Tic-Tac-Toe) and Game 
                #6 (Diamond Tic-Tac-Toe) and Smart AI in individual games and the group Game #13  
-              (Memory Tic-Tac-Toe), drew the UML class diagram required by the doctor.
+               (Memory Tic-Tac-Toe), drew the UML class diagram required by the doctor.
                Added his own games to the unified main.cpp menu.
 
 
