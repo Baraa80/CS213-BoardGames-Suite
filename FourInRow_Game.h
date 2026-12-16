@@ -1,8 +1,10 @@
 #pragma once
+
 #include "BoardGame_Framework.h"
 #include <array>
 #include <memory>
 #include <optional>
+#include <random>
 #include <string>
 #include <vector>
 
@@ -10,12 +12,13 @@ class FourBoard : public bgf::Board<char> {
 private:
     static constexpr char BLANK = ' ';
 
-    int lowest_empty_row(int col) const;       
+    int lowest_empty_row(int col) const;
 
 public:
-    FourBoard();                                
+    FourBoard();
 
-    bool has_four(char s) const;               
+    bool has_four(char s) const;
+
     bool update_board(const bgf::Move<char>& move) override;
     bool undo_move(const bgf::Move<char>& move) override;
     bool is_win(const bgf::Player<char>& player) const override;
@@ -25,6 +28,22 @@ public:
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 };
 
+class FourMinimaxPlayer : public bgf::Player<char> {
+private:
+    static constexpr int MAX_DEPTH = 6;
+
+    std::mt19937 rng{ std::random_device{}() };
+
+    char opponent_symbol() const;
+    int window_score(int mine, int opp) const;
+    int evaluate(const FourBoard& board) const;
+    int minimax(FourBoard& board, int depth, int alpha, int beta, bool maximizing) const;
+
+public:
+    FourMinimaxPlayer(std::string name, char symbol);
+
+    std::optional<bgf::Move<char>> choose_move() override;
+};
 
 class FourConsoleUI : public bgf::ConsoleUI<char> {
 public:
